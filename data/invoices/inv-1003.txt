@@ -1,0 +1,7 @@
+INVOICE 1003
+Customer: Initech
+Date: 2026-10-21
+
+Item                     Qty   Unit price
+Software licence           4       199.00
+Shipping                   1        64.25

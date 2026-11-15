@@ -1,0 +1,7 @@
+INVOICE 1002
+Customer: Globex
+Date: 2026-10-09
+
+Item                     Qty   Unit price
+Temperature sensor        25        98.00
+Calibration visit          5       125.00

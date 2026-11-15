@@ -1,0 +1,5 @@
+{
+  "01.txt": {"customer_name": "Priya Raman", "product": "Insights Dashboard", "severity": "urgent", "order_id": null, "wants_refund": false},
+  "02.txt": {"customer_name": "Tomás Herrera", "product": "Trailhead 2 backpack", "severity": "medium", "order_id": "A-88213", "wants_refund": true},
+  "03.txt": {"customer_name": "Mei", "product": "Pocket Scanner", "severity": "low", "order_id": null, "wants_refund": false}
+}

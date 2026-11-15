@@ -1,0 +1,29 @@
+diff --git a/app/users.py b/app/users.py
+new file mode 100644
+--- /dev/null
++++ b/app/users.py
+@@ -0,0 +1,24 @@
++import sqlite3
++
++
++def find_user(db: sqlite3.Connection, email: str):
++    query = f"SELECT id, name FROM users WHERE email = '{email}'"
++    return db.execute(query).fetchone()
++
++
++def page(items: list, number: int, size: int = 20) -> list:
++    """Return page `number`, counting from 1."""
++    start = number * size
++    return items[start : start + size]
++
++
++def load_config(path: str) -> dict:
++    try:
++        import json
++        return json.load(open(path))
++    except Exception:
++        return {}
++
++
++def average(values: list[float]) -> float:
++    return sum(values) / len(values)

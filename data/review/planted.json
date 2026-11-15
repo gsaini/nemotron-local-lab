@@ -1,0 +1,6 @@
+[
+  {"file": "app/users.py", "line": 5, "bug": "SQL injection: the email is pasted into the query string"},
+  {"file": "app/users.py", "line": 11, "bug": "Off by one: page 1 skips the first page of items; start should be (number - 1) * size"},
+  {"file": "app/users.py", "line": 19, "bug": "Every error is swallowed, so a broken config silently becomes an empty one"},
+  {"file": "app/users.py", "line": 24, "bug": "Division by zero when the list is empty"}
+]

@@ -1,0 +1,8 @@
+INVOICE 1001
+Customer: Acme Corp
+Date: 2026-10-02
+
+Item                     Qty   Unit price
+Widget, model W-40        12        45.50
+On-site installation       3       120.00
+Annual support plan        1       334.50

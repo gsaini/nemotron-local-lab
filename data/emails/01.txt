@@ -1,0 +1,5 @@
+Subject: dashboard won't load AGAIN
+
+hi, this is Priya Raman from the analytics team at Northwind. since this morning the Insights Dashboard
+just spins forever, the whole team of 40 people can't run month-end reports and finance closes tomorrow.
+we're on the enterprise plan. please escalate!!

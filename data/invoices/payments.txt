@@ -1,0 +1,3 @@
+Payments received so far
+
+2026-10-30  Globex   1000.00   part payment against invoice 1002
