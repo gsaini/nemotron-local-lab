@@ -61,6 +61,8 @@ Every demo takes `--help`. To try another model, set `NEMOTRON_MODEL`, for examp
 
 **7 · Code review.** A diff goes in and a `Review` object comes out: file, line, severity, issue and fix for each finding. On the sample diff it is scored against four planted bugs. Pipe in your own change with `git diff | uv run demos/07_code_review.py -`.
 
+**8 · Chat API.** The other demos print to a terminal; this one serves the model to a chat UI. `POST /api/chat` streams JSON lines: the reasoning, then the answer, then the same speed figures as demo 1. The UI is Hearth, a separate repo built on [assistant-ui](https://github.com/assistant-ui/assistant-ui): run this demo, then `pnpm dev` in Hearth. Only roles and answers go back as history, never earlier reasoning. Closing the request stops generation. Requests run one at a time, because a local model serves one conversation well and two badly.
+
 ## Results on my machine
 
 Measured on an Apple M1 Pro with 32 GB, Ollama 0.40.11, `nemotron-3-nano:30b` (18 GB download, NVFP4, run by Ollama's MLX runner), November 2026. One run each, so treat the numbers as a first look.
