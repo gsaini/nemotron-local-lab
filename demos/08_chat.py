@@ -3,7 +3,7 @@
 uv run demos/08_chat.py
 uv run demos/08_chat.py --port 8080 --system "Answer like a patient senior engineer."
 
-Then start the UI (the Hearth repo) with `npm run dev`; it proxies /api to this server.
+Then start the UI (the Hearth repo) with `pnpm dev`; it proxies /api to this server.
 """
 
 import argparse
