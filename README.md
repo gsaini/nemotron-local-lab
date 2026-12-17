@@ -45,6 +45,35 @@ Every demo takes `--help`. To try another model, set `NEMOTRON_MODEL`, for examp
 | `nemotron-3-nano:4b` | 2.9 GB | Laptops with 8–16 GB. Much faster, and weaker on the puzzles and the agent. |
 | `nemotron:70b` | 40 GB or more | The older Llama-based Nemotron. Needs 64 GB or more. |
 
+## What Nemotron 3 Nano can do
+
+What the model offers, and how far this lab has confirmed it. "Reported" means `ollama show nemotron-3-nano:30b` lists it (Ollama 0.40.11, November 2026); "measured" means a run on the machine described under [Results](#results-on-my-machine).
+
+| Capability | Status | Notes |
+|---|---|---|
+| Text chat | Reported, measured | The `completion` capability. 43 tokens/s generation on an M1 Pro (demo 1). |
+| Reasoning, switchable per request | Reported, measured | `thinking`, with levels `true`/`false`, on by default. The trace comes back separately in `message.thinking` (demo 1). With reasoning on: 8/8 puzzles but about 7× the tokens; with it off: 7/8 (demo 2). |
+| Tool calling | Reported, measured | `tools`. It chose and called the folder tools correctly, but did arithmetic itself instead of calling `calculate` (demo 3). Tools also work through Ollama's Anthropic-style `/v1/messages` endpoint, which is what lets Claude Code use the model. |
+| Long context | Reported | A context length of 262,144 tokens. Ollama's default window is much smaller, and it cuts a longer prompt silently, so set `num_ctx` (demo 5, not yet run). |
+| Structured (JSON-schema) output | Not available in this build | Ollama answered HTTP 501 for `format=<schema>`; the lab falls back to a schema in the prompt plus validation (demo 4). |
+| Answers grounded in your documents | Measured | Correct and cited, with its own citation style, `【1】` (demo 6). |
+| Code review | Not measured yet | Demo 7 is waiting on structured output (see demo 4). |
+| Images and audio | Omni build only | **Nemotron 3 Nano Omni** is the same language model plus vision and audio encoders. It isn't in Ollama's library; [Kindling](https://github.com/gsaini/kindling) serves the 4-bit MLX build (`mlx-community` Nemotron-3-Nano-Omni-30B-A3B-Reasoning-4bit, 19.2 GB) through oMLX. There it read a prescription photo correctly and handled WhatsApp voice notes. |
+
+**The model itself:**
+
+- **Architecture:** `nemotron_h`, a mixture of experts with 31.6B parameters in all and about 3B active per token, which is why it runs faster than its size suggests.
+- **This tag:** quantised as NVFP4 (an 18 GB download), with defaults of temperature 1 and top-p 1.
+- **Licence:** the NVIDIA Open Model License.
+
+**Bigger members of the family** (not run here):
+
+- **Nemotron 3 Super**, 120B with 12B active: `nemotron-3-super:120b` on Ollama, about 87 GB.
+- **Nemotron 3 Ultra**, 550B with 55B active: needs a multi-GPU server running vLLM or TensorRT-LLM.
+- **Nemotron 3.5 Super VL**, a vision model.
+
+Check the exact tags and model ids on [Ollama](https://ollama.com/library/nemotron-3-super/tags) and Hugging Face before relying on them.
+
 ## What each demo teaches
 
 **1 · Hello.** Nemotron 3 Nano is one model for both reasoning and quick answers. Ollama returns the reasoning in its own field (`message.thinking`), so the demo shows it dimmed and the answer in full. The speed line separates *prefill* (reading your prompt, fast) from *generation* (writing, slower): that split explains most of what you feel when a local model is "slow".
@@ -60,6 +89,8 @@ Every demo takes `--help`. To try another model, set `NEMOTRON_MODEL`, for examp
 **6 · Ask your notes.** BM25 keyword search (no embedding model to download), the top chunks numbered as sources, and an answer that must cite them. The demo flags citations that point at no source. Point it at your own notes with `--dir`; they never leave your machine.
 
 **7 · Code review.** A diff goes in and a `Review` object comes out: file, line, severity, issue and fix for each finding. On the sample diff it is scored against four planted bugs. Pipe in your own change with `git diff | uv run demos/07_code_review.py -`.
+
+**8 · Chat API.** The other demos print to a terminal; this one serves the model to a chat UI. `POST /api/chat` streams JSON lines: the reasoning, then the answer, then the same speed figures as demo 1. The UI is Hearth, a separate repo built on [assistant-ui](https://github.com/assistant-ui/assistant-ui): run this demo, then `pnpm dev` in Hearth. Only roles and answers go back as history, never earlier reasoning. Closing the request stops generation. Requests run one at a time, because a local model serves one conversation well and two badly.
 
 ## Results on my machine
 
